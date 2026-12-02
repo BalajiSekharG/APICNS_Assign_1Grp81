@@ -1,0 +1,13 @@
+prefect>=3.4,<4
+# fastapi>=0.151 breaks the Prefect 3.8 server/ephemeral API (Body(min_items=...) TypeError)
+fastapi>=0.139,<0.151
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+seaborn>=0.13
+requests>=2.31
+tabulate>=0.9
+python-docx>=1.1
+pytest>=7.4

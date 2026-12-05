@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-02T15:03:49+00:00",
+  "flow_run_name": "infallible-leech",
+  "rows": 7043,
+  "columns": 21,
+  "missing_values_found": 11,
+  "churn_rate": 0.2654,
+  "rf_test_auc": 0.8418,
+  "rf_test_accuracy": 0.8041,
+  "top_features": "tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",
+  "charts_generated": 10,
+  "duration_seconds": 6.5
+}

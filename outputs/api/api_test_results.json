@@ -1,0 +1,839 @@
+[
+  {
+    "name": "List flows",
+    "method": "POST",
+    "path": "/flows/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 10.0,
+    "request": {
+      "limit": 5
+    },
+    "response": [
+      {
+        "id": "98ef365c-ef87-4d54-ad7d-1b99d09c05ea",
+        "created": "2026-12-02T14:58:37.879003Z",
+        "updated": "2026-12-02T14:58:37.879011Z",
+        "name": "eda-pipeline",
+        "tags": [],
+        "labels": {}
+      },
+      {
+        "id": "5a48ddf4-d781-4f7b-8dfa-1228b097dc98",
+        "created": "2026-12-02T14:58:36.627986Z",
+        "updated": "2026-12-02T14:58:36.627993Z",
+        "name": "preprocessing-pipeline",
+        "tags": [],
+        "labels": {}
+      },
+      {
+        "id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "created": "2026-12-02T14:58:36.438828Z",
+        "updated": "2026-12-02T14:58:36.438835Z",
+        "name": "telco-churn-data-pipeline",
+        "tags": [],
+        "labels": {}
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "Read flow by name",
+    "method": "GET",
+    "path": "/flows/name/telco-churn-data-pipeline",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 6.1,
+    "request": null,
+    "response": {
+      "id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+      "created": "2026-12-02T14:58:36.438828Z",
+      "updated": "2026-12-02T14:58:36.438835Z",
+      "name": "telco-churn-data-pipeline",
+      "tags": [],
+      "labels": {}
+    },
+    "note": ""
+  },
+  {
+    "name": "List deployments",
+    "method": "POST",
+    "path": "/deployments/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 19.9,
+    "request": {
+      "limit": 5
+    },
+    "response": [
+      {
+        "id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+        "created": "2026-12-02T14:59:43.146779Z",
+        "updated": "2026-12-02T14:59:43.143494Z",
+        "name": "churn-pipeline-every-2-min",
+        "version": "839115914af4dc4b216d593dea78e8cb",
+        "description": "Runs pre-processing + EDA every 2 minutes",
+        "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "paused": false,
+        "schedules": [
+          {
+            "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+            "created": "2026-12-02T14:59:43.167063Z",
+            "updated": "2026-12-02T14:59:43.167070Z",
+            "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+            "schedule": {
+              "interval": 120.0,
+              "anchor_date": "2026-12-02T14:59:43.007783Z",
+              "timezone": "UTC"
+            },
+            "active": true,
+            "max_scheduled_runs": null,
+            "parameters": {},
+            "slug": null
+          }
+        ],
+        "concurrency_limit": null,
+        "global_concurrency_limit": null,
+        "concurrency_options": null,
+        "job_variables": {},
+        "parameters": {
+          "refresh_data": false,
+          "imputation_strategy": "median",
+          "normalization_method": "minmax"
+        },
+        "tags": [
+          "dataops",
+          "churn",
+          "assignment"
+        ],
+        "labels": {
+          "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242"
+        },
+        "work_queue_name": null,
+        "work_queue_id": null,
+        "last_polled": "2026-12-02T15:01:18.202643Z",
+        "parameter_openapi_schema": {
+          "title": "Parameters",
+          "type": "object",
+          "properties": {
+            "refresh_data": {
+              "default": false,
+              "position": 0,
+              "title": "refresh_data",
+              "type": "boolean"
+            },
+            "imputation_strategy": {
+              "default": "median",
+              "position": 1,
+              "title": "imputation_strategy",
+              "type": "string"
+            },
+            "normalization_method": {
+              "default": "minmax",
+              "position": 2,
+              "title": "normalization_method",
+              "type": "string"
+            }
+          }
+        },
+        "path": ".",
+        "pull_steps": [],
+        "entrypoint": "churn_pipeline/flows.py:churn_data_pipeline",
+        "storage_document_id": null,
+        "infrastructure_document_id": null,
+        "created_by": null,
+        "updated_by": null,
+        "work_pool_name": null,
+        "status": "READY",
+        "enforce_parameter_schema": true
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "Read deployment by name",
+    "method": "GET",
+    "path": "/deployments/name/telco-churn-data-pipeline/churn-pipeline-every-2-min",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 14.7,
+    "request": null,
+    "response": {
+      "id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+      "created": "2026-12-02T14:59:43.146779Z",
+      "updated": "2026-12-02T14:59:43.143494Z",
+      "name": "churn-pipeline-every-2-min",
+      "version": "839115914af4dc4b216d593dea78e8cb",
+      "description": "Runs pre-processing + EDA every 2 minutes",
+      "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+      "paused": false,
+      "schedules": [
+        {
+          "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+          "created": "2026-12-02T14:59:43.167063Z",
+          "updated": "2026-12-02T14:59:43.167070Z",
+          "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+          "schedule": {
+            "interval": 120.0,
+            "anchor_date": "2026-12-02T14:59:43.007783Z",
+            "timezone": "UTC"
+          },
+          "active": true,
+          "max_scheduled_runs": null,
+          "parameters": {},
+          "slug": null
+        }
+      ],
+      "concurrency_limit": null,
+      "global_concurrency_limit": null,
+      "concurrency_options": null,
+      "job_variables": {},
+      "parameters": {
+        "refresh_data": false,
+        "imputation_strategy": "median",
+        "normalization_method": "minmax"
+      },
+      "tags": [
+        "dataops",
+        "churn",
+        "assignment"
+      ],
+      "labels": {
+        "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242"
+      },
+      "work_queue_name": null,
+      "work_queue_id": null,
+      "last_polled": "2026-12-02T15:01:18.202643Z",
+      "parameter_openapi_schema": {
+        "title": "Parameters",
+        "type": "object",
+        "properties": {
+          "refresh_data": {
+            "default": false,
+            "position": 0,
+            "title": "refresh_data",
+            "type": "boolean"
+          },
+          "imputation_strategy": {
+            "default": "median",
+            "position": 1,
+            "title": "imputation_strategy",
+            "type": "string"
+          },
+          "normalization_method": {
+            "default": "minmax",
+            "position": 2,
+            "title": "normalization_method",
+            "type": "string"
+          }
+        }
+      },
+      "path": ".",
+      "pull_steps": [],
+      "entrypoint": "churn_pipeline/flows.py:churn_data_pipeline",
+      "storage_document_id": null,
+      "infrastructure_document_id": null,
+      "created_by": null,
+      "updated_by": null,
+      "work_pool_name": null,
+      "status": "READY",
+      "enforce_parameter_schema": true
+    },
+    "note": ""
+  },
+  {
+    "name": "Read deployment schedules",
+    "method": "GET",
+    "path": "/deployments/982845de-7ae1-4a83-b6be-3a1538c60bdb/schedules",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 24.7,
+    "request": null,
+    "response": [
+      {
+        "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+        "created": "2026-12-02T14:59:43.167063Z",
+        "updated": "2026-12-02T14:59:43.167070Z",
+        "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+        "schedule": {
+          "interval": 120.0,
+          "anchor_date": "2026-12-02T14:59:43.007783Z",
+          "timezone": "UTC"
+        },
+        "active": true,
+        "max_scheduled_runs": null,
+        "parameters": {},
+        "slug": null
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "List recent flow runs",
+    "method": "POST",
+    "path": "/flow_runs/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 9.9,
+    "request": {
+      "limit": 3,
+      "sort": "EXPECTED_START_TIME_DESC"
+    },
+    "response": [
+      {
+        "id": "01a23744-d57d-702d-82e0-9dc58a337556",
+        "created": "2026-12-02T14:59:47.712811Z",
+        "updated": "2026-12-02T14:59:47.725000Z",
+        "name": "amethyst-toucanet",
+        "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "state_id": "01a23744-d57d-73d7-a498-fdf5ebac60a9",
+        "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+        "deployment_version": "839115914af4dc4b216d593dea78e8cb",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": null,
+        "parameters": {
+          "refresh_data": false,
+          "imputation_strategy": "median",
+          "normalization_method": "minmax"
+        },
+        "idempotency_key": "scheduled 982845de-7ae1-4a83-b6be-3a1538c60bdb 20d9bac6-8ba0-4209-85a3-4544e8b1cb93 2026-12-02 16:01:43.007783+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "churn",
+          "assignment"
+        ],
+        "labels": {
+          "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+          "prefect.deployment.id": "982845de-7ae1-4a83-b6be-3a1538c60bdb"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-02T16:01:43.007783Z",
+        "next_scheduled_start_time": "2026-12-02T16:01:43.007783Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a23744-d57d-73d7-a498-fdf5ebac60a9",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-02T14:59:47.709167Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-02T16:01:43.007783Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "01a23744-d57d-7422-8f56-bfb685ae2b0f",
+        "created": "2026-12-02T14:59:47.712802Z",
+        "updated": "2026-12-02T14:59:47.725000Z",
+        "name": "inscrutable-mandrill",
+        "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "state_id": "01a23744-d57d-7223-954d-c917edd72ee2",
+        "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+        "deployment_version": "839115914af4dc4b216d593dea78e8cb",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": null,
+        "parameters": {
+          "refresh_data": false,
+          "imputation_strategy": "median",
+          "normalization_method": "minmax"
+        },
+        "idempotency_key": "scheduled 982845de-7ae1-4a83-b6be-3a1538c60bdb 20d9bac6-8ba0-4209-85a3-4544e8b1cb93 2026-12-02 15:59:43.007783+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "churn",
+          "assignment"
+        ],
+        "labels": {
+          "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+          "prefect.deployment.id": "982845de-7ae1-4a83-b6be-3a1538c60bdb"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-02T15:59:43.007783Z",
+        "next_scheduled_start_time": "2026-12-02T15:59:43.007783Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a23744-d57d-7223-954d-c917edd72ee2",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-02T14:59:47.709140Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-02T15:59:43.007783Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "01a23744-d57d-701d-b0ed-16e29fe6e0f0",
+        "created": "2026-12-02T14:59:47.712794Z",
+        "updated": "2026-12-02T14:59:47.725000Z",
+        "name": "ancient-dogfish",
+        "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "state_id": "01a23744-d57d-7681-bf36-b9872313ac0f",
+        "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+        "deployment_version": "839115914af4dc4b216d593dea78e8cb",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": null,
+        "parameters": {
+          "refresh_data": false,
+          "imputation_strategy": "median",
+          "normalization_method": "minmax"
+        },
+        "idempotency_key": "scheduled 982845de-7ae1-4a83-b6be-3a1538c60bdb 20d9bac6-8ba0-4209-85a3-4544e8b1cb93 2026-12-02 15:57:43.007783+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "churn",
+          "assignment"
+        ],
+        "labels": {
+          "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+          "prefect.deployment.id": "982845de-7ae1-4a83-b6be-3a1538c60bdb"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-02T15:57:43.007783Z",
+        "next_scheduled_start_time": "2026-12-02T15:57:43.007783Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "20d9bac6-8ba0-4209-85a3-4544e8b1cb93",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a23744-d57d-7681-bf36-b9872313ac0f",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-02T14:59:47.709113Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-02T15:57:43.007783Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "Count completed flow runs",
+    "method": "POST",
+    "path": "/flow_runs/count",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 5.9,
+    "request": {
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED"
+            ]
+          }
+        }
+      }
+    },
+    "response": 10,
+    "note": ""
+  },
+  {
+    "name": "List work pools",
+    "method": "POST",
+    "path": "/work_pools/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 4.1,
+    "request": {
+      "limit": 5
+    },
+    "response": [],
+    "note": ""
+  },
+  {
+    "name": "List artifacts",
+    "method": "POST",
+    "path": "/artifacts/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 4.8,
+    "request": {
+      "limit": 3
+    },
+    "response": [
+      {
+        "id": "f9a9781b-a187-4d27-990e-6ee5f2249c90",
+        "created": "2026-12-02T14:58:37.958709Z",
+        "updated": "2026-12-02T14:58:37.958709Z",
+        "key": "numeric-correlations",
+        "type": "table",
+        "description": "Pearson correlation coefficients",
+        "data": "[{\"index\": \"tenure\", \"tenure\": 1.0, \"MonthlyCharges\": 0.2479, \"TotalCharges\": 0.8255, \"SeniorCitizen\": 0.0166, \"Churn_flag\": -0.3522}, {\"index\": \"MonthlyCharges\", \"tenure\": 0.2479, \"MonthlyCharges\": 1.0, \"TotalCharges\": 0.6509, \"SeniorCitizen\": 0.2202, \"Churn_flag\": 0.1934}, {\"index\": \"TotalCharges\", \"tenure\": 0.8255, \"MonthlyCharges\": 0.6509, \"TotalCharges\": 1.0, \"SeniorCitizen\": 0.1027, \"Churn_flag\": -0.199}, {\"index\": \"SeniorCitizen\", \"tenure\": 0.0166, \"MonthlyCharges\": 0.2202, \"TotalCharges\": 0.1027, \"SeniorCitizen\": 1.0, \"Churn_flag\": 0.1509}, {\"index\": \"Churn_flag\", \"tenure\": -0.3522, \"MonthlyCharges\": 0.1934, \"TotalCharges\": -0.199, \"SeniorCitizen\": 0.1509, \"Churn_flag\": 1.0}]",
+        "metadata_": null,
+        "flow_run_id": "4f389de2-7e6e-4e15-bcfa-081498294d84",
+        "task_run_id": "01a23743-c4ef-748d-bcbf-665cd765a1a2"
+      },
+      {
+        "id": "f52bf792-8af7-4b69-9eac-e0782c235650",
+        "created": "2026-12-02T15:00:47.808360Z",
+        "updated": "2026-12-02T15:00:47.808360Z",
+        "key": "summary-statistics",
+        "type": "table",
+        "description": "Summary statistics of numeric columns",
+        "data": "[{\"index\": \"SeniorCitizen\", \"count\": 7043.0, \"mean\": 0.1621, \"std\": 0.3686, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 1.0, \"median\": 0.0, \"skew\": 1.8336, \"kurtosis\": 1.3626}, {\"index\": \"tenure\", \"count\": 7043.0, \"mean\": 32.3711, \"std\": 24.5595, \"min\": 0.0, \"25%\": 9.0, \"50%\": 29.0, \"75%\": 55.0, \"max\": 72.0, \"median\": 29.0, \"skew\": 0.2395, \"kurtosis\": -1.3874}, {\"index\": \"MonthlyCharges\", \"count\": 7043.0, \"mean\": 64.7617, \"std\": 30.09, \"min\": 18.25, \"25%\": 35.5, \"50%\": 70.35, \"75%\": 89.85, \"max\": 118.75, \"median\": 70.35, \"skew\": -0.2205, \"kurtosis\": -1.2573}, {\"index\": \"TotalCharges\", \"count\": 7032.0, \"mean\": 2283.3004, \"std\": 2266.7714, \"min\": 18.8, \"25%\": 401.45, \"50%\": 1397.475, \"75%\": 3794.7375, \"max\": 8684.8, \"median\": 1397.475, \"skew\": 0.9616, \"kurtosis\": -0.2318}]",
+        "metadata_": null,
+        "flow_run_id": "4cf4e652-c852-4e38-87a9-e3047977408e",
+        "task_run_id": "01a23745-c00b-722b-924b-83d3414e00bb"
+      },
+      {
+        "id": "f2cf3496-366e-466a-b03b-78413ec21e19",
+        "created": "2026-12-02T14:59:06.287187Z",
+        "updated": "2026-12-02T14:59:06.287187Z",
+        "key": "categorical-vs-churn",
+        "type": "table",
+        "description": "Chi-square test and Cramer's V of categorical features vs Churn",
+        "data": "[{\"feature\": \"Contract\", \"chi2\": 1184.596572, \"p_value\": 0.0, \"cramers_v\": 0.410116}, {\"feature\": \"OnlineSecurity\", \"chi2\": 849.998968, \"p_value\": 0.0, \"cramers_v\": 0.3474}, {\"feature\": \"TechSupport\", \"chi2\": 828.197068, \"p_value\": 0.0, \"cramers_v\": 0.342916}, {\"feature\": \"InternetService\", \"chi2\": 732.30959, \"p_value\": 0.0, \"cramers_v\": 0.322455}, {\"feature\": \"PaymentMethod\", \"chi2\": 648.142327, \"p_value\": 0.0, \"cramers_v\": 0.303359}, {\"feature\": \"OnlineBackup\", \"chi2\": 601.81279, \"p_value\": 0.0, \"cramers_v\": 0.292316}, {\"feature\": \"DeviceProtection\", \"chi2\": 558.419369, \"p_value\": 0.0, \"cramers_v\": 0.28158}, {\"feature\": \"StreamingMovies\", \"chi2\": 375.661479, \"p_value\": 0.0, \"cramers_v\": 0.230951}, {\"feature\": \"StreamingTV\", \"chi2\": 374.203943, \"p_value\": 0.0, \"cramers_v\": 0.230502}, {\"feature\": \"PaperlessBilling\", \"chi2\": 258.277649, \"p_value\": 0.0, \"cramers_v\": 0.191498}, {\"feature\": \"Dependents\", \"chi2\": 189.129249, \"p_value\": 0.0, \"cramers_v\": 0.16387}, {\"feature\": \"Partner\", \"chi2\": 158.733382, \"p_value\": 0.0, \"cramers_v\": 0.150126}, {\"feature\": \"MultipleLines\", \"chi2\": 11.330441, \"p_value\": 0.003464, \"cramers_v\": 0.040109}, {\"feature\": \"PhoneService\", \"chi2\": 0.915033, \"p_value\": 0.338783, \"cramers_v\": 0.011398}, {\"feature\": \"gender\", \"chi2\": 0.484083, \"p_value\": 0.486579, \"cramers_v\": 0.008291}]",
+        "metadata_": null,
+        "flow_run_id": "9886c0ca-0686-4668-94bc-dd3d54f5a5f4",
+        "task_run_id": "01a23744-31eb-73b9-b4dc-fbb12e651a2f"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "List logs",
+    "method": "POST",
+    "path": "/logs/filter",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "elapsed_ms": 6.3,
+    "request": {
+      "limit": 3,
+      "sort": "TIMESTAMP_DESC"
+    },
+    "response": [
+      {
+        "id": "01a23745-daac-7206-a706-a1d27207292e",
+        "created": "2026-12-02T15:00:54.575104Z",
+        "updated": "2026-12-02T15:00:54.575106Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-12-02T15:00:54.552274Z",
+        "flow_run_id": "c55d7ded-f4c6-4651-967b-6acf9e763994",
+        "task_run_id": null
+      },
+      {
+        "id": "01a23745-daac-7673-81e6-4b348e75067a",
+        "created": "2026-12-02T15:00:54.575101Z",
+        "updated": "2026-12-02T15:00:54.575103Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Pipeline finished successfully in 6.66s",
+        "timestamp": "2026-12-02T15:00:53.980470Z",
+        "flow_run_id": "c55d7ded-f4c6-4651-967b-6acf9e763994",
+        "task_run_id": null
+      },
+      {
+        "id": "01a23745-daac-7c54-87cc-bab00f3de377",
+        "created": "2026-12-02T15:00:54.575099Z",
+        "updated": "2026-12-02T15:00:54.575100Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-12-02T15:00:53.978385Z",
+        "flow_run_id": "c55d7ded-f4c6-4651-967b-6acf9e763994",
+        "task_run_id": "01a23745-d823-7eca-aaf3-14dcb2c24f29"
+      }
+    ],
+    "note": ""
+  },
+  {
+    "name": "Trigger flow run from deployment",
+    "method": "POST",
+    "path": "/deployments/982845de-7ae1-4a83-b6be-3a1538c60bdb/create_flow_run",
+    "expected": 201,
+    "actual": 201,
+    "passed": true,
+    "elapsed_ms": 27.3,
+    "request": {
+      "tags": [
+        "api-test"
+      ]
+    },
+    "response": {
+      "id": "b3b3b627-70ec-40f6-acc2-acaba091b8a0",
+      "created": "2026-12-02T15:01:24.734712Z",
+      "updated": "2026-12-02T15:01:24.742000Z",
+      "name": "ancient-koala",
+      "flow_id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+      "state_id": "01a23746-507e-76dc-90d0-51de59caf330",
+      "deployment_id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+      "deployment_version": "839115914af4dc4b216d593dea78e8cb",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": null,
+      "parameters": {
+        "refresh_data": false,
+        "imputation_strategy": "median",
+        "normalization_method": "minmax"
+      },
+      "idempotency_key": null,
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": null,
+        "retry_delay": null,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "dataops",
+        "churn",
+        "api-test",
+        "assignment"
+      ],
+      "labels": {
+        "prefect.flow.id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+        "prefect.deployment.id": "982845de-7ae1-4a83-b6be-3a1538c60bdb"
+      },
+      "parent_task_run_id": null,
+      "state_type": "SCHEDULED",
+      "state_name": "Scheduled",
+      "run_count": 0,
+      "expected_start_time": "2026-12-02T15:01:24.734603Z",
+      "next_scheduled_start_time": "2026-12-02T15:01:24.734603Z",
+      "start_time": null,
+      "end_time": null,
+      "total_run_time": 0.0,
+      "estimated_run_time": 0.0,
+      "estimated_start_time_delta": 0.010437,
+      "auto_scheduled": false,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": null,
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a23746-507e-76dc-90d0-51de59caf330",
+        "type": "SCHEDULED",
+        "name": "Scheduled",
+        "timestamp": "2026-12-02T15:01:24.734627Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "b3b3b627-70ec-40f6-acc2-acaba091b8a0",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": "2026-12-02T15:01:24.734603Z",
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    },
+    "note": ""
+  },
+  {
+    "name": "Read non-existent flow (negative)",
+    "method": "GET",
+    "path": "/flows/6955ebdb-bb73-4540-91b3-b56454369682",
+    "expected": 404,
+    "actual": 404,
+    "passed": true,
+    "elapsed_ms": 3.7,
+    "request": null,
+    "response": {
+      "detail": "Flow not found"
+    },
+    "note": ""
+  },
+  {
+    "name": "Invalid request body (negative)",
+    "method": "POST",
+    "path": "/flow_runs/filter",
+    "expected": 422,
+    "actual": 422,
+    "passed": true,
+    "elapsed_ms": 2.6,
+    "request": {
+      "limit": "abc"
+    },
+    "response": {
+      "exception_message": "Invalid request received.",
+      "exception_detail": [
+        {
+          "type": "int_parsing",
+          "loc": [
+            "body",
+            "limit"
+          ],
+          "msg": "Input should be a valid integer, unable to parse string as an integer",
+          "input": "abc"
+        }
+      ],
+      "request_body": {
+        "limit": "abc"
+      }
+    },
+    "note": ""
+  }
+]

@@ -1,0 +1,518 @@
+{
+  "retrieved_at_utc": "2026-12-02T15:01:24+00:00",
+  "api_url": "http://127.0.0.1:4200/api",
+  "flows": [
+    {
+      "name": "eda-pipeline",
+      "id": "98ef365c-ef87-4d54-ad7d-1b99d09c05ea",
+      "created": "2026-12-02 14:58:37",
+      "tags": ""
+    },
+    {
+      "name": "preprocessing-pipeline",
+      "id": "5a48ddf4-d781-4f7b-8dfa-1228b097dc98",
+      "created": "2026-12-02 14:58:36",
+      "tags": ""
+    },
+    {
+      "name": "telco-churn-data-pipeline",
+      "id": "1890bbd7-c011-45b9-8e1d-23ef19b47242",
+      "created": "2026-12-02 14:58:36",
+      "tags": ""
+    }
+  ],
+  "deployments": [
+    {
+      "name": "churn-pipeline-every-2-min",
+      "flow": "telco-churn-data-pipeline",
+      "id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+      "status": "READY",
+      "paused": false,
+      "schedule": "every 120s (active)",
+      "work_pool": "(served process)",
+      "tags": "dataops, churn, assignment",
+      "updated": "2026-12-02 14:59:43"
+    }
+  ],
+  "target_deployment": {
+    "name": "churn-pipeline-every-2-min",
+    "id": "982845de-7ae1-4a83-b6be-3a1538c60bdb",
+    "status": "READY",
+    "schedule": "every 120s (active)",
+    "parameters": {
+      "refresh_data": false,
+      "imputation_strategy": "median",
+      "normalization_method": "minmax"
+    },
+    "entrypoint": "churn_pipeline/flows.py:churn_data_pipeline",
+    "description": "Runs pre-processing + EDA every 2 minutes"
+  },
+  "triggered_flow_run": null,
+  "flow_run_stats": {
+    "total_flow_runs": 44,
+    "completed": 10,
+    "failed": 2,
+    "scheduled": 32,
+    "running": 0
+  },
+  "recent_flow_runs": [
+    {
+      "name": "utopian-finch",
+      "flow": "eda-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:48",
+      "duration_s": 4.36,
+      "deployment_id": "-"
+    },
+    {
+      "name": "deft-frogmouth",
+      "flow": "preprocessing-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:47",
+      "duration_s": 0.42,
+      "deployment_id": "-"
+    },
+    {
+      "name": "popular-dragon",
+      "flow": "telco-churn-data-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:47",
+      "duration_s": 6.73,
+      "deployment_id": "982845de"
+    },
+    {
+      "name": "adept-jaguarundi",
+      "flow": "eda-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:27",
+      "duration_s": 4.04,
+      "deployment_id": "-"
+    },
+    {
+      "name": "enthusiastic-beluga",
+      "flow": "preprocessing-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:26",
+      "duration_s": 0.37,
+      "deployment_id": "-"
+    },
+    {
+      "name": "satisfied-flamingo",
+      "flow": "telco-churn-data-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 15:00:26",
+      "duration_s": 5.61,
+      "deployment_id": "982845de"
+    },
+    {
+      "name": "helpful-coucal",
+      "flow": "eda-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 14:59:05",
+      "duration_s": 4.06,
+      "deployment_id": "-"
+    },
+    {
+      "name": "competent-earwig",
+      "flow": "preprocessing-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 14:59:04",
+      "duration_s": 0.36,
+      "deployment_id": "-"
+    },
+    {
+      "name": "lemon-corgi",
+      "flow": "telco-churn-data-pipeline",
+      "state": "Completed",
+      "start": "2026-12-02 14:59:04",
+      "duration_s": 6.58,
+      "deployment_id": "-"
+    },
+    {
+      "name": "hissing-mongoose",
+      "flow": "eda-pipeline",
+      "state": "Crashed",
+      "start": "2026-12-02 14:58:37",
+      "duration_s": 1.04,
+      "deployment_id": "-"
+    }
+  ],
+  "upcoming_scheduled_runs": [
+    {
+      "name": "ancient-koala",
+      "expected_start": "2026-12-02 15:01:24",
+      "state": "Scheduled"
+    },
+    {
+      "name": "secret-impala",
+      "expected_start": "2026-12-02 15:01:43",
+      "state": "Scheduled"
+    },
+    {
+      "name": "infallible-leech",
+      "expected_start": "2026-12-02 15:03:43",
+      "state": "Scheduled"
+    },
+    {
+      "name": "nocturnal-serpent",
+      "expected_start": "2026-12-02 15:05:43",
+      "state": "Scheduled"
+    },
+    {
+      "name": "incredible-swift",
+      "expected_start": "2026-12-02 15:07:43",
+      "state": "Scheduled"
+    }
+  ],
+  "latest_completed_run": "popular-dragon",
+  "latest_completed_run_tasks": [
+    {
+      "task": "preprocessing-pipeline-0",
+      "state": "Completed",
+      "duration_s": 0.44
+    },
+    {
+      "task": "ingest-data-e5c",
+      "state": "Completed",
+      "duration_s": 0.024
+    },
+    {
+      "task": "validate-data-e99",
+      "state": "Completed",
+      "duration_s": 0.016
+    },
+    {
+      "task": "clean-data-0cb",
+      "state": "Completed",
+      "duration_s": 0.04
+    },
+    {
+      "task": "summary-statistics-028",
+      "state": "Completed",
+      "duration_s": 0.061
+    },
+    {
+      "task": "check-missing-values-6f8",
+      "state": "Completed",
+      "duration_s": 0.043
+    },
+    {
+      "task": "display-data-types-ea1",
+      "state": "Completed",
+      "duration_s": 0.013
+    },
+    {
+      "task": "impute-missing-numeric-2f0",
+      "state": "Completed",
+      "duration_s": 0.008
+    },
+    {
+      "task": "normalize-data-184",
+      "state": "Completed",
+      "duration_s": 0.059
+    },
+    {
+      "task": "save-processed-data-bb3",
+      "state": "Completed",
+      "duration_s": 0.079
+    },
+    {
+      "task": "eda-pipeline-0",
+      "state": "Completed",
+      "duration_s": 4.358
+    },
+    {
+      "task": "correlation-analysis-09f",
+      "state": "Completed",
+      "duration_s": 0.039
+    },
+    {
+      "task": "categorical-association-507",
+      "state": "Completed",
+      "duration_s": 0.606
+    },
+    {
+      "task": "binning-cb8",
+      "state": "Completed",
+      "duration_s": 0.023
+    },
+    {
+      "task": "encoding-788",
+      "state": "Completed",
+      "duration_s": 0.056
+    },
+    {
+      "task": "feature-importance-c8b",
+      "state": "Completed",
+      "duration_s": 1.072
+    },
+    {
+      "task": "univariate-visualizations-983",
+      "state": "Completed",
+      "duration_s": 1.285
+    },
+    {
+      "task": "bivariate-visualizations-841",
+      "state": "Completed",
+      "duration_s": 1.195
+    },
+    {
+      "task": "publish-run-report-d09",
+      "state": "Completed",
+      "duration_s": 0.054
+    }
+  ],
+  "work_pools": [],
+  "artifacts": [
+    {
+      "key": "churn-pipeline-report",
+      "type": "markdown",
+      "created": "2026-12-02 15:00:53",
+      "description": "Run report of the Telco churn data pipeline"
+    },
+    {
+      "key": "feature-importance",
+      "type": "table",
+      "created": "2026-12-02 15:00:50",
+      "description": "Top 20 features (RF test AUC=0.8418)"
+    },
+    {
+      "key": "categorical-vs-churn",
+      "type": "table",
+      "created": "2026-12-02 15:00:49",
+      "description": "Chi-square test and Cramer's V of categorical features vs Ch"
+    },
+    {
+      "key": "numeric-correlations",
+      "type": "table",
+      "created": "2026-12-02 15:00:48",
+      "description": "Pearson correlation coefficients"
+    },
+    {
+      "key": "normalization",
+      "type": "table",
+      "created": "2026-12-02 15:00:47",
+      "description": "minmax normalization of numeric columns"
+    },
+    {
+      "key": "missing-values",
+      "type": "table",
+      "created": "2026-12-02 15:00:47",
+      "description": "Missing values per column (total=11)"
+    },
+    {
+      "key": "summary-statistics",
+      "type": "table",
+      "created": "2026-12-02 15:00:47",
+      "description": "Summary statistics of numeric columns"
+    },
+    {
+      "key": "churn-pipeline-report",
+      "type": "markdown",
+      "created": "2026-12-02 15:00:31",
+      "description": "Run report of the Telco churn data pipeline"
+    },
+    {
+      "key": "feature-importance",
+      "type": "table",
+      "created": "2026-12-02 15:00:29",
+      "description": "Top 20 features (RF test AUC=0.8418)"
+    },
+    {
+      "key": "categorical-vs-churn",
+      "type": "table",
+      "created": "2026-12-02 15:00:28",
+      "description": "Chi-square test and Cramer's V of categorical features vs Ch"
+    },
+    {
+      "key": "numeric-correlations",
+      "type": "table",
+      "created": "2026-12-02 15:00:27",
+      "description": "Pearson correlation coefficients"
+    },
+    {
+      "key": "normalization",
+      "type": "table",
+      "created": "2026-12-02 15:00:26",
+      "description": "minmax normalization of numeric columns"
+    },
+    {
+      "key": "missing-values",
+      "type": "table",
+      "created": "2026-12-02 15:00:26",
+      "description": "Missing values per column (total=11)"
+    },
+    {
+      "key": "summary-statistics",
+      "type": "table",
+      "created": "2026-12-02 15:00:26",
+      "description": "Summary statistics of numeric columns"
+    },
+    {
+      "key": "churn-pipeline-report",
+      "type": "markdown",
+      "created": "2026-12-02 14:59:10",
+      "description": "Run report of the Telco churn data pipeline"
+    },
+    {
+      "key": "feature-importance",
+      "type": "table",
+      "created": "2026-12-02 14:59:07",
+      "description": "Top 20 features (RF test AUC=0.8418)"
+    },
+    {
+      "key": "categorical-vs-churn",
+      "type": "table",
+      "created": "2026-12-02 14:59:06",
+      "description": "Chi-square test and Cramer's V of categorical features vs Ch"
+    },
+    {
+      "key": "numeric-correlations",
+      "type": "table",
+      "created": "2026-12-02 14:59:05",
+      "description": "Pearson correlation coefficients"
+    },
+    {
+      "key": "normalization",
+      "type": "table",
+      "created": "2026-12-02 14:59:04",
+      "description": "minmax normalization of numeric columns"
+    },
+    {
+      "key": "missing-values",
+      "type": "table",
+      "created": "2026-12-02 14:59:04",
+      "description": "Missing values per column (total=11)"
+    }
+  ],
+  "latest_logs": [
+    {
+      "time": "2026-12-02 15:00:54",
+      "level": 20,
+      "message": "Finished in state Completed()"
+    },
+    {
+      "time": "2026-12-02 15:00:53",
+      "level": 20,
+      "message": "Pipeline finished successfully in 6.66s"
+    },
+    {
+      "time": "2026-12-02 15:00:53",
+      "level": 20,
+      "message": "Finished in state Completed()"
+    },
+    {
+      "time": "2026-12-02 15:00:53",
+      "level": 20,
+      "message": "Run summary: {'timestamp_utc': '2026-12-02T15:00:53+00:00', 'flow_run_name': 'popular-dragon', 'rows': 7043, '"
+    },
+    {
+      "time": "2026-12-02 15:00:47",
+      "level": 20,
+      "message": "Pipeline started (imputation=median, normalization=minmax, refresh=False)"
+    },
+    {
+      "time": "2026-12-02 15:00:47",
+      "level": 20,
+      "message": "Beginning flow run 'popular-dragon' for flow 'telco-churn-data-pipeline'"
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "POST",
+      "path": "/flows/filter",
+      "status": 200,
+      "elapsed_ms": 7.4
+    },
+    {
+      "method": "POST",
+      "path": "/deployments/filter",
+      "status": 200,
+      "elapsed_ms": 17.9
+    },
+    {
+      "method": "GET",
+      "path": "/deployments/name/telco-churn-data-pipeline/churn-pipeline-every-2-min",
+      "status": 200,
+      "elapsed_ms": 14.9
+    },
+    {
+      "method": "GET",
+      "path": "/deployments/982845de-7ae1-4a83-b6be-3a1538c60bdb/schedules",
+      "status": 200,
+      "elapsed_ms": 23.0
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/filter",
+      "status": 200,
+      "elapsed_ms": 10.1
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/filter",
+      "status": 200,
+      "elapsed_ms": 10.8
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/count",
+      "status": 200,
+      "elapsed_ms": 5.1
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/count",
+      "status": 200,
+      "elapsed_ms": 3.4
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/count",
+      "status": 200,
+      "elapsed_ms": 4.4
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/count",
+      "status": 200,
+      "elapsed_ms": 3.8
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/count",
+      "status": 200,
+      "elapsed_ms": 4.1
+    },
+    {
+      "method": "POST",
+      "path": "/flow_runs/filter",
+      "status": 200,
+      "elapsed_ms": 6.8
+    },
+    {
+      "method": "POST",
+      "path": "/task_runs/filter",
+      "status": 200,
+      "elapsed_ms": 14.4
+    },
+    {
+      "method": "POST",
+      "path": "/logs/filter",
+      "status": 200,
+      "elapsed_ms": 7.4
+    },
+    {
+      "method": "POST",
+      "path": "/work_pools/filter",
+      "status": 200,
+      "elapsed_ms": 6.4
+    },
+    {
+      "method": "POST",
+      "path": "/artifacts/filter",
+      "status": 200,
+      "elapsed_ms": 7.4
+    }
+  ]
+}

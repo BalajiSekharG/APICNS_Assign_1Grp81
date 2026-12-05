@@ -1,0 +1,7 @@
+timestamp_utc,flow_run_name,rows,columns,missing_values_found,churn_rate,rf_test_auc,rf_test_accuracy,top_features,charts_generated,duration_seconds
+2026-12-02T14:59:10+00:00,lemon-corgi,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,6.47
+2026-12-02T15:00:31+00:00,satisfied-flamingo,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,5.54
+2026-12-02T15:00:53+00:00,popular-dragon,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,6.61
+2026-12-02T15:01:35+00:00,ancient-koala,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,6.54
+2026-12-02T15:01:48+00:00,secret-impala,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,5.52
+2026-12-02T15:03:49+00:00,infallible-leech,7043,21,11,0.2654,0.8418,0.8041,"tenure, Contract_Month-to-month, TotalCharges, MonthlyCharges, TechSupport_No",10,6.5
